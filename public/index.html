@@ -32,35 +32,62 @@
   <!-- Магазин -->
   <section id="shop" class="hidden">
     <header>
-      <span class="logo">🛍️ МаркетЮА</span>
-      <span class="user" id="who"></span>
-      <button class="ghost" id="tabAll">Усі товари</button>
-      <button class="ghost" id="tabMine">Мої товари</button>
-      <button class="ghost" id="logout">Вийти</button>
+      <span class="logo" id="logo" style="cursor:pointer">🛍️ МаркетЮА</span>
+      <div class="hsearch"><input id="q" placeholder="Що шукаєте?"><select id="cat"></select></div>
+      <button class="ghost" id="favBtn">♡ Обране</button>
+      <button class="ghost" id="profBtn">👤 Профіль</button>
+      <button id="addBtn">+ Додати оголошення</button>
     </header>
     <main>
+      <!-- Список -->
       <div id="viewAll">
-        <div class="bar">
-          <input id="q" placeholder="Пошук товарів…">
-          <select id="cat"></select>
-        </div>
+        <h2 class="sec" id="listTitle">Усі оголошення</h2>
         <div class="grid" id="grid"></div>
       </div>
 
-      <div id="viewMine" class="hidden">
+      <!-- Картка оголошення -->
+      <div id="viewDetail" class="hidden">
+        <button class="ghost" id="back">← Назад</button>
+        <div id="detail" style="margin-top:14px"></div>
+      </div>
+
+      <!-- Додати / змінити -->
+      <div id="viewForm" class="hidden">
         <div class="form">
-          <strong id="formTitle">Новий товар</strong>
+          <strong id="formTitle">Нове оголошення</strong>
           <label for="iname">Назва</label><input id="iname" maxlength="60">
           <div class="row2">
             <div><label for="iprice">Ціна, ₴</label><input id="iprice" type="number" min="0"></div>
             <div><label for="icat">Категорія</label><select id="icat"></select></div>
           </div>
-          <label for="iemoji">Емодзі-значок</label><input id="iemoji" maxlength="4" value="📦">
+          <div class="row2">
+            <div><label for="icity">Місто</label><input id="icity" maxlength="40" placeholder="Київ"></div>
+            <div><label for="icond">Стан</label><select id="icond"><option>Нове</option><option>Вживане</option></select></div>
+          </div>
+          <label for="iemoji">Емодзі-значок (якщо немає фото)</label><input id="iemoji" maxlength="4" value="📦">
+          <label for="ifile">Фото товару</label>
+          <input id="ifile" type="file" accept="image/*">
+          <img id="ipreview" class="preview hidden" alt="">
+          <button class="ghost hidden" id="irm" type="button">Прибрати фото</button>
           <label for="idesc">Опис</label><textarea id="idesc" maxlength="300"></textarea>
           <div class="err" id="ierr"></div>
-          <button id="isave">Виставити на продаж</button>
-          <button class="ghost hidden" id="icancel">Скасувати</button>
+          <button id="isave">Опублікувати</button>
+          <button class="ghost" id="icancel">Скасувати</button>
         </div>
+      </div>
+
+      <!-- Профіль -->
+      <div id="viewProfile" class="hidden">
+        <div class="form">
+          <strong>Мій профіль</strong>
+          <div class="small" id="pemail" style="margin-top:6px"></div>
+          <label for="pname">Ім’я або назва магазину</label><input id="pname" maxlength="40">
+          <label for="pcontact">Контакт для покупців</label><input id="pcontact" maxlength="80">
+          <div class="err" id="perr"></div>
+          <button id="psave">Зберегти</button>
+          <button class="danger" id="logout">Вийти</button>
+        </div>
+        <h2 class="sec">Мої оголошення</h2>
         <div class="grid" id="mygrid"></div>
       </div>
     </main>

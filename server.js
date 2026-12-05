@@ -9,7 +9,7 @@ const PORT = process.env.PORT || 3000;
 const SECRET = process.env.JWT_SECRET || 'змініть-цей-секрет-на-свій';
 const DB_FILE = path.join(__dirname, 'data.json');
 
-app.use(express.json());
+app.use(express.json({ limit: '2mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 // ---------- "База даних" у файлі data.json ----------
@@ -57,6 +57,16 @@ app.get('/api/me', auth, (req, res) => {
   res.json({ user: publicUser(user) });
 });
 
+app.put('/api/me', auth, (req, res) => {
+  const { name, contact } = req.body;
+  if (!name || name.trim().length < 2) return res.status(400).json({ error: 'Введіть ім’я' });
+  const db = load();
+  const user = db.users.find(u => u.id === req.userId);
+  if (!user) return res.status(401).json({ error: 'Потрібно увійти' });
+  user.name = name.trim().slice(0, 40); user.contact = (contact || '').trim().slice(0, 80);
+  save(db); res.json({ user: publicUser(user) });
+});
+
 // ---------- Товари ----------
 app.get('/api/products', auth, (req, res) => {
   const db = load();
@@ -74,7 +84,9 @@ function checkProduct(b) {
   return null;
 }
 const fields = b => ({ name: b.name.trim().slice(0, 60), price: Number(b.price), cat: b.cat || 'Інше',
-  emoji: (b.emoji || '📦').slice(0, 4), desc: (b.desc || '').slice(0, 300) });
+  emoji: (b.emoji || '📦').slice(0, 4), desc: (b.desc || '').slice(0, 300),
+  img: (typeof b.img === 'string' && b.img.startsWith('data:image/') && b.img.length < 400000) ? b.img : '',
+  city: (b.city || '').trim().slice(0, 40), cond: b.cond === 'Вживане' ? 'Вживане' : 'Нове' });
 
 app.post('/api/products', auth, (req, res) => {
   const err = checkProduct(req.body);
