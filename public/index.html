@@ -35,6 +35,8 @@
       <span class="logo" id="logo" style="cursor:pointer">🛍️ МаркетЮА</span>
       <div class="hsearch"><input id="q" placeholder="Що шукаєте?"><select id="cat"></select></div>
       <button class="ghost" id="favBtn">♡ Обране</button>
+      <button class="ghost" id="chatsBtn">💬 Повідомлення</button>
+      <button class="ghost" id="ordBtn">📦 Замовлення</button>
       <button class="ghost" id="profBtn">👤 Профіль</button>
       <button id="addBtn">+ Додати оголошення</button>
     </header>
@@ -42,6 +44,13 @@
       <!-- Список -->
       <div id="viewAll">
         <h2 class="sec" id="listTitle">Усі оголошення</h2>
+        <div class="fbar">
+          <select id="sort"><option value="new">Спочатку нові</option><option value="cheap">Спочатку дешевші</option><option value="rich">Спочатку дорожчі</option></select>
+          <input id="pmin" type="number" min="0" placeholder="Ціна від">
+          <input id="pmax" type="number" min="0" placeholder="Ціна до">
+          <input id="fcity" placeholder="Місто">
+          <select id="fcond"><option value="">Будь-який стан</option><option>Нове</option><option>Вживане</option></select>
+        </div>
         <div class="grid" id="grid"></div>
       </div>
 
@@ -66,9 +75,9 @@
           </div>
           <label for="iemoji">Емодзі-значок (якщо немає фото)</label><input id="iemoji" maxlength="4" value="📦">
           <label for="ifile">Фото товару</label>
-          <input id="ifile" type="file" accept="image/*">
-          <img id="ipreview" class="preview hidden" alt="">
-          <button class="ghost hidden" id="irm" type="button">Прибрати фото</button>
+          <input id="ifile" type="file" accept="image/*" multiple>
+          <div class="small">До 5 фото. Перше буде головним.</div>
+          <div id="ithumbs" class="thumbs"></div>
           <label for="idesc">Опис</label><textarea id="idesc" maxlength="300"></textarea>
           <div class="err" id="ierr"></div>
           <button id="isave">Опублікувати</button>
@@ -89,6 +98,54 @@
         </div>
         <h2 class="sec">Мої оголошення</h2>
         <div class="grid" id="mygrid"></div>
+      </div>
+
+      <!-- Оформлення замовлення з доставкою Новою поштою -->
+      <div id="viewOrder" class="hidden">
+        <div class="form">
+          <strong>Замовлення з доставкою</strong>
+          <div class="small" id="osum" style="margin-top:6px"></div>
+          <label for="oname">Отримувач (ПІБ)</label><input id="oname" maxlength="60">
+          <label for="ophone">Телефон</label><input id="ophone" type="tel" placeholder="+380..." maxlength="25">
+          <label for="ocity">Місто (почніть вводити)</label>
+          <input id="ocity" autocomplete="off" placeholder="Київ">
+          <div id="ocities"></div>
+          <label for="owh">Відділення Нової пошти</label>
+          <select id="owh"></select>
+          <div class="small" style="margin-top:10px">Оплату й вартість доставки ви узгоджуєте з продавцем.</div>
+          <div class="err" id="oerr"></div>
+          <button id="osubmit">Підтвердити замовлення</button>
+          <button class="ghost" id="ocancel">Скасувати</button>
+        </div>
+      </div>
+
+      <!-- Мої замовлення -->
+      <div id="viewOrders" class="hidden">
+        <h2 class="sec">Мої покупки</h2>
+        <div id="obought"></div>
+        <h2 class="sec">Замовлення від покупців</h2>
+        <div id="osold"></div>
+      </div>
+
+      <!-- Чат -->
+      <div id="viewChats" class="hidden">
+        <h2 class="sec">Повідомлення</h2>
+        <div id="chatlist"></div>
+      </div>
+      <div id="viewChat" class="hidden">
+        <button class="ghost" id="cback">← До розмов</button>
+        <h3 id="ctitle" style="margin:12px 0"></h3>
+        <div id="msgs" class="msgs"></div>
+        <div class="cform">
+          <input id="cinput" maxlength="1000" placeholder="Напишіть повідомлення…">
+          <button id="csend">Надіслати</button>
+        </div>
+      </div>
+
+      <!-- Сторінка продавця -->
+      <div id="viewSeller" class="hidden">
+        <button class="ghost" id="sback">← Назад</button>
+        <div id="sellerbox" style="margin-top:14px"></div>
       </div>
     </main>
   </section>
